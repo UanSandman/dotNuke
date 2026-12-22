@@ -1,0 +1,9 @@
+set cut_paste_input [stack 0]
+version 15.0 v4
+push $cut_paste_input
+Invert {
+ name Invert2
+ selected true
+ xpos -413
+ ypos 1467
+}

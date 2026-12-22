@@ -1,0 +1,146 @@
+#! C:/Program Files/Nuke6.0v7/Nuke6.0.exe -nx
+version 6.0 v7
+Gizmo {
+ addUserKnob {20 unmult}
+ addUserKnob {41 blackpoint T Grade1.blackpoint}
+ addUserKnob {41 whitepoint T Grade1.whitepoint}
+ addUserKnob {41 gamma T Grade1.gamma}
+ addUserKnob {6 premultiply +STARTLINE}
+ premultiply true
+}
+ Input {
+  inputs 0
+  name Input1
+  xpos -116
+  ypos 343
+ }
+ Grade {
+  name Grade1
+  xpos -116
+  ypos 405
+ }
+ Dot {
+  name Dot9
+  xpos -82
+  ypos 519
+ }
+set N13087470 [stack 0]
+ Dot {
+  name Dot1
+  xpos -82
+  ypos 635
+ }
+set N1308aa10 [stack 0]
+ Dot {
+  name Dot2
+  xpos 28
+  ypos 635
+ }
+ Shuffle {
+  in rgb
+  red blue
+  green blue
+  out rgb
+  name Shuffle1
+  xpos -6
+  ypos 693
+ }
+push $N1308aa10
+ Shuffle {
+  in rgb
+  red green
+  blue green
+  out rgb
+  name Shuffle2
+  xpos -116
+  ypos 693
+ }
+push $N1308aa10
+ Dot {
+  name Dot3
+  xpos -176
+  ypos 635
+ }
+ Shuffle {
+  in rgb
+  green red
+  blue red
+  out rgb
+  name Shuffle3
+  xpos -210
+  ypos 693
+ }
+ Dot {
+  name Dot4
+  xpos -176
+  ypos 769
+ }
+ Merge2 {
+  inputs 2
+  operation max
+  name Merge2
+  xpos -116
+  ypos 765
+ }
+ Dot {
+  name Dot5
+  xpos -82
+  ypos 883
+ }
+ Merge2 {
+  inputs 2
+  operation max
+  name Merge3
+  xpos -6
+  ypos 879
+ }
+ Clamp {
+  name Clamp1
+  xpos -6
+  ypos 965
+ }
+set N13156240 [stack 0]
+ Dot {
+  name Dot7
+  xpos 28
+  ypos 1057
+ }
+push $N13087470
+ Dot {
+  name Dot8
+  xpos 172
+  ypos 519
+ }
+push $N13156240
+ Merge2 {
+  inputs 2
+  operation divide
+  name Merge4
+  xpos 138
+  ypos 971
+ }
+ ShuffleCopy {
+  inputs 2
+  alpha red
+  name ShuffleCopy1
+  xpos 138
+  ypos 1053
+ }
+ Premult {
+  name Premult1
+  xpos 138
+  ypos 1142
+  disable {{!premultiply i}}
+ }
+ Output {
+  name Output1
+  xpos 138
+  ypos 1238
+ }
+ Viewer {
+  input_process false
+  name Viewer1
+  xpos 17
+  ypos 1310
+ }
+end_group

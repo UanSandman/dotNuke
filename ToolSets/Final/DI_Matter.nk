@@ -1,0 +1,227 @@
+set cut_paste_input [stack 0]
+version 15.0 v4
+BackdropNode {
+ inputs 0
+ name BackdropNode6
+ tile_color 0x8e388e00
+ label "DI Matte"
+ note_font_size 42
+ selected true
+ xpos 59279
+ ypos 32364
+ bdwidth 1077
+ bdheight 624
+}
+BackdropNode {
+ inputs 0
+ name BackdropNode7
+ tile_color 0x71c67100
+ note_font_size 42
+ selected true
+ xpos 59848
+ ypos 32455
+ bdwidth 107
+ bdheight 178
+ z_order 1
+}
+BackdropNode {
+ inputs 0
+ name Check
+ tile_color 0xaaaaaa00
+ note_font_size 42
+ selected true
+ xpos 60183
+ ypos 32807
+ bdwidth 117
+ bdheight 101
+ z_order 1
+}
+BackdropNode {
+ inputs 0
+ name Kill_Alpha
+ tile_color 0x388e8e00
+ note_font_size 42
+ selected true
+ xpos 60007
+ ypos 32546
+ bdwidth 143
+ bdheight 139
+ z_order 1
+}
+Dot {
+ inputs 0
+ name Dot29
+ label Alpha
+ note_font_size 31
+ selected true
+ xpos 59339
+ ypos 32637
+}
+Dot {
+ name Dot25
+ selected true
+ xpos 59339
+ ypos 32849
+}
+Clamp {
+ name Clamp2
+ selected true
+ xpos 59742
+ ypos 32846
+}
+Dot {
+ inputs 0
+ name Dot28
+ label Blue
+ note_font_size 31
+ selected true
+ xpos 59524
+ ypos 32634
+}
+Dot {
+ name Dot24
+ selected true
+ xpos 59524
+ ypos 32786
+}
+Clamp {
+ name Clamp4
+ selected true
+ xpos 59742
+ ypos 32783
+}
+push 0
+Dot {
+ name Dot22
+ label "Key input"
+ note_font_size 31
+ selected true
+ xpos 59889
+ ypos 32388
+}
+Grade {
+ channels alpha
+ black -0.08
+ white 1.44
+ gamma 0.2
+ white_clamp true
+ name Grade2
+ selected true
+ xpos 59861
+ ypos 32481
+}
+Clamp {
+ name Clamp1
+ selected true
+ xpos 59861
+ ypos 32535
+}
+set N6ae70000 [stack 0]
+Dot {
+ name Dot20
+ selected true
+ xpos 59689
+ ypos 32538
+}
+Dot {
+ name Dot27
+ label Green
+ note_font_size 31
+ selected true
+ xpos 59689
+ ypos 32634
+}
+Dot {
+ name Dot19
+ selected true
+ xpos 59689
+ ypos 32729
+}
+Clamp {
+ name Clamp3
+ selected true
+ xpos 59742
+ ypos 32726
+}
+push $N6ae70000
+Invert {
+ name Invert5
+ selected true
+ xpos 59861
+ ypos 32584
+}
+Dot {
+ name Dot26
+ label Red
+ note_font_size 31
+ selected true
+ xpos 59889
+ ypos 32634
+}
+Shuffle2 {
+ inputs 2
+ fromInput1 {{0} B A}
+ in1 alpha
+ fromInput2 {{1} B A}
+ in2 alpha
+ mappings "4 rgba.alpha 1 0 rgba.green 0 1 black -1 -1 rgba.blue 0 2 rgba.alpha 0 0 rgba.red 0 0 black -1 -1 rgba.alpha 0 3"
+ name Shuffle9
+ selected true
+ xpos 59861
+ ypos 32732
+}
+Shuffle2 {
+ inputs 2
+ fromInput1 {{0} B A}
+ in1 rgb
+ fromInput2 {{1} B A}
+ in2 alpha
+ mappings "4 black -1 -1 rgba.alpha 0 3 rgba.alpha 1 0 rgba.blue 0 2 rgba.red 0 0 rgba.red 0 0 rgba.green 0 1 rgba.green 0 1"
+ name Shuffle10
+ selected true
+ xpos 59861
+ ypos 32789
+}
+Shuffle2 {
+ inputs 2
+ fromInput1 {{0} B A}
+ in1 rgb
+ fromInput2 {{1} B A}
+ in2 alpha
+ mappings "4 black -1 -1 rgba.alpha 0 3 rgba.alpha 1 0 rgba.blue 0 2 rgba.red 0 0 rgba.red 0 0 rgba.green 0 1 rgba.green 0 1"
+ name Shuffle11
+ selected true
+ xpos 59861
+ ypos 32852
+}
+push $cut_paste_input
+Shuffle2 {
+ fromInput1 {{0} B}
+ fromInput2 {{0} B}
+ mappings "4 rgba.red 0 0 rgba.red 0 0 rgba.green 0 1 rgba.green 0 1 rgba.blue 0 2 rgba.blue 0 2 white -1 -1 rgba.alpha 0 3"
+ name Kill_Alpha_Channel
+ selected true
+ xpos 60037
+ ypos 32614
+}
+add_layer {Matte Matte.red Matte.green Matte.blue Matte.alpha}
+Shuffle2 {
+ inputs 2
+ fromInput1 {{1} B A}
+ out1 Matte
+ fromInput2 {{0} B A}
+ mappings "4 rgba.red 0 0 Matte.red 0 0 rgba.green 0 1 Matte.green 0 1 rgba.blue 0 2 Matte.blue 0 2 rgba.alpha 0 3 Matte.alpha 0 3"
+ name Matte_Generator
+ selected true
+ xpos 60037
+ ypos 32852
+}
+Grade {
+ white 0
+ maskChannelInput rgba.red
+ name Grade12
+ tile_color 0xff
+ selected true
+ xpos 60202
+ ypos 32846
+}

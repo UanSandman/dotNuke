@@ -1,0 +1,14 @@
+set cut_paste_input [stack 0]
+version 14.0 v5
+push $cut_paste_input
+push 0
+Merge2 {
+inputs 2
+operation stencil
+bbox B
+name Stencil
+tile_color 0xaa2558ff
+selected true
+xpos 32344
+ypos 9188
+}

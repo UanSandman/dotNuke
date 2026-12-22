@@ -1,0 +1,291 @@
+set cut_paste_input [stack 0]
+version 15.0 v4
+push $cut_paste_input
+Group {
+ name ADDER_ADDITIVE_KEYER_ATHENAS5
+ help "Additive Keyer enhanced functionality. \n (foreground-reference)+background\nhttp://intranet/depts/Compositing:Nuke:Gizmos:AdditiveKeyer_FS"
+ label "Use this one for Eastworld.\n2022.11.07"
+ selected true
+ xpos -1490
+ ypos 1862
+ addUserKnob {20 User l AdditiveKeyer}
+ addUserKnob {7 DarkValue R 0 2}
+ DarkValue 1
+ addUserKnob {7 ConstrainDarks}
+ addUserKnob {7 LightValue R 0 2}
+ LightValue 1.5
+ addUserKnob {7 ConstrainLights}
+ addUserKnob {26 ""}
+ addUserKnob {7 Saturation}
+ Saturation 1
+ addUserKnob {18 DarkTint}
+ DarkTint {1 1 1}
+ addUserKnob {6 DarkTint_panelDropped l "panel dropped state" -STARTLINE +HIDDEN}
+ addUserKnob {6 DarkTint_panelDropped_1 l "panel dropped state" -STARTLINE +HIDDEN}
+ addUserKnob {6 DarkTint_panelDropped_1_1 l "panel dropped state" -STARTLINE +HIDDEN}
+ addUserKnob {6 DarkTint_panelDropped_1_1_1 l "panel dropped state" -STARTLINE +HIDDEN}
+ addUserKnob {6 DarkTint_panelDropped_1_1_1_1 l "panel dropped state" -STARTLINE +HIDDEN}
+ addUserKnob {6 DarkTint_panelDropped_1_1_1_1_1 l "panel dropped state" -STARTLINE +HIDDEN}
+ addUserKnob {6 DarkTint_panelDropped_1_1_1_1_1_1 l "panel dropped state" -STARTLINE +HIDDEN}
+ addUserKnob {6 DarkTint_panelDropped_1_1_1_1_1_1_1 l "panel dropped state" -STARTLINE +HIDDEN}
+ addUserKnob {6 DarkTint_panelDropped_1_1_1_1_1_1_1_1 l "panel dropped state" -STARTLINE +HIDDEN}
+ addUserKnob {6 DarkTint_panelDropped_1_1_1_1_1_1_1_1_1 l "panel dropped state" -STARTLINE +HIDDEN}
+ addUserKnob {6 DarkTint_panelDropped_1_1_1_1_1_1_1_1_1_1 l "panel dropped state" -STARTLINE +HIDDEN}
+ addUserKnob {6 DarkTint_panelDropped_1_1_1_1_1_1_1_1_1_1_1 l "panel dropped state" -STARTLINE +HIDDEN}
+ addUserKnob {6 DarkTint_panelDropped_1_1_1_1_1_1_1_1_1_1_1_1 l "panel dropped state" -STARTLINE +HIDDEN}
+ addUserKnob {18 LightTint}
+ LightTint {1 1 1}
+ addUserKnob {6 LightTint_panelDropped l "panel dropped state" -STARTLINE +HIDDEN}
+ addUserKnob {6 LightTint_panelDropped_1 l "panel dropped state" -STARTLINE +HIDDEN}
+ addUserKnob {6 LightTint_panelDropped_1_1 l "panel dropped state" -STARTLINE +HIDDEN}
+ addUserKnob {6 LightTint_panelDropped_1_1_1 l "panel dropped state" -STARTLINE +HIDDEN}
+ addUserKnob {6 LightTint_panelDropped_1_1_1_1 l "panel dropped state" -STARTLINE +HIDDEN}
+ addUserKnob {6 LightTint_panelDropped_1_1_1_1_1 l "panel dropped state" -STARTLINE +HIDDEN}
+ addUserKnob {6 LightTint_panelDropped_1_1_1_1_1_1 l "panel dropped state" -STARTLINE +HIDDEN}
+ addUserKnob {6 LightTint_panelDropped_1_1_1_1_1_1_1 l "panel dropped state" -STARTLINE +HIDDEN}
+ addUserKnob {6 LightTint_panelDropped_1_1_1_1_1_1_1_1 l "panel dropped state" -STARTLINE +HIDDEN}
+ addUserKnob {6 LightTint_panelDropped_1_1_1_1_1_1_1_1_1 l "panel dropped state" -STARTLINE +HIDDEN}
+ addUserKnob {6 LightTint_panelDropped_1_1_1_1_1_1_1_1_1_1 l "panel dropped state" -STARTLINE +HIDDEN}
+ addUserKnob {6 LightTint_panelDropped_1_1_1_1_1_1_1_1_1_1_1 l "panel dropped state" -STARTLINE +HIDDEN}
+ addUserKnob {6 LightTint_panelDropped_1_1_1_1_1_1_1_1_1_1_1_1 l "panel dropped state" -STARTLINE +HIDDEN}
+ addUserKnob {26 ""}
+ addUserKnob {26 _2 l "" +STARTLINE T "\tNick Tool. Jonny Munévar Modified. 2022.11.07."}
+}
+ Input {
+  inputs 0
+  name fg
+  xpos -123
+  ypos 45
+  number 2
+ }
+ OCIOColorSpace {
+  in_colorspace "ACES - ACEScg"
+  out_colorspace "ACES - ACEScct"
+  name OCIOColorSpace1
+  xpos -123
+  ypos 143
+ }
+ Shuffle {
+  alpha black
+  name Shuffle2
+  xpos -123
+  ypos 243
+ }
+ Input {
+  inputs 0
+  name clean
+  xpos 90
+  ypos 39
+  number 1
+ }
+ OCIOColorSpace {
+  in_colorspace "ACES - ACEScg"
+  out_colorspace "ACES - ACEScct"
+  name OCIOColorSpace2
+  xpos 90
+  ypos 147
+ }
+ Shuffle {
+  alpha black
+  name Shuffle3
+  xpos 90
+  ypos 240
+ }
+set N2acbb800 [stack 0]
+ Merge2 {
+  inputs 2
+  operation minus
+  maskChannelMask -rgba.alpha
+  name Merge1
+  xpos 7
+  ypos 384
+ }
+set N2acbbc00 [stack 0]
+push $N2acbb800
+ Merge2 {
+  inputs 2
+  operation difference
+  maskChannelMask -rgba.alpha
+  name Merge2
+  xpos -312
+  ypos 384
+ }
+ Saturation {
+  saturation 0
+  maskChannelMask -rgba.alpha
+  name Saturation2
+  xpos -312
+  ypos 410
+ }
+ Shuffle {
+  red black
+  green black
+  blue black
+  alpha red
+  name Shuffle1
+  xpos -312
+  ypos 928
+ }
+ Input {
+  inputs 0
+  name bg
+  xpos 301
+  ypos 44
+ }
+ OCIOColorSpace {
+  in_colorspace "ACES - ACEScg"
+  out_colorspace "ACES - ACEScct"
+  name OCIOColorSpace3
+  xpos 301
+  ypos 142
+ }
+ Shuffle {
+  alpha black
+  name Shuffle4
+  xpos 301
+  ypos 237
+ }
+set N2ab65400 [stack 0]
+ Saturation {
+  saturation 0
+  maskChannelMask -rgba.alpha
+  name Saturation3
+  xpos 156
+  ypos 410
+ }
+ Dot {
+  name Dot1
+  tile_color 0x7aa9ff00
+  xpos 190
+  ypos 625
+ }
+set N2ab65c00 [stack 0]
+push $N2acbbc00
+ Saturation {
+  saturation {{Saturation}}
+  maskChannelMask -rgba.alpha
+  name Saturation1
+  xpos 7
+  ypos 410
+ }
+set N2ab98000 [stack 0]
+ Clamp {
+  minimum -15
+  maximum 0
+  name Clamp1
+  xpos -60
+  ypos 488
+ }
+ Grade {
+  multiply {{DarkValue}}
+  black_clamp false
+  name Grade3
+  xpos -60
+  ypos 526
+ }
+ Grade {
+  multiply {{DarkTint.r} {DarkTint.g} {DarkTint.b} 1}
+  black_clamp false
+  name Grade2
+  xpos -60
+  ypos 552
+ }
+ Merge2 {
+  inputs 2
+  operation multiply
+  Achannels {rgba.red rgba.green rgba.blue -rgba.alpha}
+  Bchannels {rgba.red rgba.green rgba.blue -rgba.alpha}
+  output {rgba.red rgba.green rgba.blue -rgba.alpha}
+  maskChannelMask -rgba.alpha
+  maskChannelInput -rgba.alpha
+  mix {{ConstrainDarks}}
+  name Multiply
+  xpos -60
+  ypos 621
+ }
+push $N2ab65c00
+push $N2ab98000
+ Clamp {
+  maximum 15
+  name Clamp2
+  xpos 69
+  ypos 483
+ }
+ Grade {
+  multiply {{LightValue}}
+  name Grade4
+  xpos 69
+  ypos 528
+ }
+ Grade {
+  multiply {{LightTint.r} {LightTint.g} {LightTint.b} 1}
+  name Grade5
+  xpos 69
+  ypos 554
+ }
+ Merge2 {
+  inputs 2
+  operation multiply
+  Achannels {rgba.red rgba.green rgba.blue -rgba.alpha}
+  Bchannels {rgba.red rgba.green rgba.blue -rgba.alpha}
+  output {rgba.red rgba.green rgba.blue -rgba.alpha}
+  maskChannelMask -rgba.alpha
+  maskChannelInput -rgba.alpha
+  mix {{ConstrainLights}}
+  name Multiply1
+  xpos 69
+  ypos 661
+ }
+ Merge2 {
+  inputs 2
+  operation plus
+  name Merge4
+  xpos 7
+  ypos 720
+ }
+push $N2ab65400
+ Dot {
+  name Dot4
+  tile_color 0x9e3c6300
+  xpos 335
+  ypos 812
+ }
+ Merge2 {
+  inputs 2
+  operation plus
+  maskChannelMask -rgba.alpha
+  name Merge3
+  xpos 7
+  ypos 808
+ }
+ Copy {
+  inputs 2
+  from0 rgba.alpha
+  to0 rgba.alpha
+  name Copy1
+  xpos 7
+  ypos 922
+ }
+ OCIOColorSpace {
+  in_colorspace "ACES - ACEScct"
+  out_colorspace "ACES - ACEScg"
+  name OCIOColorSpace4
+  xpos 7
+  ypos 998
+ }
+set N2a5af400 [stack 0]
+ Output {
+  name Output1
+  xpos 7
+  ypos 1053
+ }
+push $N2a5af400
+ Viewer {
+  frame_range 1019-1090
+  fps 23.97602463
+  viewerProcess "sRGB (ACES)"
+  name Viewer1
+  xpos 381
+  ypos 1093
+ }
+end_group

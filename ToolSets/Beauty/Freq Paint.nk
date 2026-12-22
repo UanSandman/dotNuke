@@ -1,0 +1,300 @@
+set cut_paste_input [stack 0]
+version 15.0 v4
+BackdropNode {
+inputs 0
+name BackdropNode46
+tile_color 0x962acff
+label "Frequency Paint"
+note_font_size 42
+selected true
+xpos -1620
+ypos -1401
+bdwidth 1297
+bdheight 1466
+}
+push $cut_paste_input
+Dot {
+name Dot263
+selected true
+xpos -1273
+ypos -1321
+}
+Shuffle {
+alpha black
+name Shuffle9
+selected true
+xpos -1310
+ypos -1292
+}
+Dot {
+name Dot264
+selected true
+xpos -1273
+ypos -1111
+}
+set N38712400 [stack 0]
+Blur {
+size 52.5
+name Blur63
+label "\[value size]\nPLAY WITH ME"
+selected true
+xpos -1310
+ypos -1036
+}
+Dot {
+name Dot265
+selected true
+xpos -1272
+ypos -931
+}
+set N391b8400 [stack 0]
+Invert {
+name Invert3
+selected true
+xpos -1029
+ypos -936
+}
+push $N38712400
+Dot {
+name Dot266
+selected true
+xpos -713
+ypos -1111
+}
+Merge2 {
+inputs 2
+operation plus
+name Merge86
+selected true
+xpos -749
+ypos -932
+}
+Expression {
+expr0 r/2
+expr1 g/2
+expr2 b/2
+name Expression4
+selected true
+xpos -749
+ypos -902
+}
+Dot {
+name Dot267
+selected true
+xpos -713
+ypos -811
+}
+RotoPaint {
+cliptype bbox
+outputMask -rgba.alpha
+curves {{{v x3f99999a}
+  {f 0}
+  {n
+   {layer Root
+    {f 2097664}
+    {t
+     {=parent.TRACKER2.center x44700000}
+     {=parent.TRACKER2.center x44070000}    0
+     {=parent.TRACKER2.translate 0}
+     {=parent.TRACKER2.translate 0}    0 0 0
+     {=parent.TRACKER2.rotate 0}
+     {=parent.TRACKER2.scale 1}
+     {=parent.TRACKER2.scale 1}}
+    {a pt1x 0 pt1y 0 pt2x 0 pt2y 0 pt3x 0 pt3y 0 pt4x 0 pt4y 0 ptex00 0 ptex01 0 ptex02 0 ptex03 0 ptex10 0 ptex11 0 ptex12 0 ptex13 0 ptex20 0 ptex21 0 ptex22 0 ptex23 0 ptex30 0 ptex31 0 ptex32 0 ptex33 0 ptof1x 0 ptof1y 0 ptof2x 0 ptof2y 0 ptof3x 0 ptof3y 0 ptof4x 0 ptof4y 0 pterr 0 ptrefset 0 ptmot x40800000 ptref 0}}}}}
+toolbox {clone {
+  { selectAll opc 0.2 bs 80.6 h 0.02 ds 1 src 1 str 1 ssx 1 ssy 1 sf 1 }
+  { createBezier str 1 ssx 1 ssy 1 sf 1 sb 1 }
+  { createBezierCusped str 1 ssx 1 ssy 1 sf 1 sb 1 }
+  { createBSpline str 1 ssx 1 ssy 1 sf 1 sb 1 }
+  { createEllipse str 1 ssx 1 ssy 1 sf 1 sb 1 }
+  { createRectangle str 1 ssx 1 ssy 1 sf 1 sb 1 }
+  { createRectangleCusped str 1 ssx 1 ssy 1 sf 1 sb 1 }
+  { brush str 1 ssx 1 ssy 1 sf 1 sb 1 tt 17 }
+  { eraser a 0 bs 20.6 src 2 str 1 ssx 1 ssy 1 sf 1 sb 1 ltn 1195 ltm 1195 tt 18 }
+  { clone opc 0.2 bs 80.6 h 0.02 ds 1 src 1 stx 116.899 sty 50.0005 str 1 ssx 1 ssy 1 sf 1 sb 1 ltn 68 ltm 68 tt 19 }
+  { reveal src 3 str 1 ssx 1 ssy 1 sf 1 sb 1 }
+  { dodge src 1 str 1 ssx 1 ssy 1 sf 1 sb 1 }
+  { burn src 1 str 1 ssx 1 ssy 1 sf 1 sb 1 }
+  { blur opc 0.1 bs 114 dh 1 src 1 str 1 ssx 1 ssy 1 sf 1 sb 1 ltn 50 ltm 50 tt 23 }
+  { sharpen src 1 str 1 ssx 1 ssy 1 sf 1 sb 1 }
+  { smear src 1 str 1 ssx 1 ssy 1 sf 1 sb 1 }
+} }
+toolbar_opacity 0.200000003
+toolbar_brush_size 80.59999847
+toolbar_dynamic_size true
+toolbar_brush_hardness 0.01999999955
+toolbar_lifetime_type single
+toolbar_lifetime_start 68
+toolbar_lifetime_end 68
+toolbar_paint_source fg
+toolbar_source_transform_translate {116.8990021 50.00049973}
+toolbar_source_transform_scale {1 1}
+toolbar_source_transform_center {2224 1548}
+colorOverlay {0 0 0 0}
+paint_source foreground
+lifetime_type "all frames"
+lifetime_start 50
+lifetime_end 50
+view {}
+motionblur_on true
+brush_size 73.80000305
+brush_spacing 0.05000000075
+brush_hardness 0.01999999955
+source_black_outside true
+maskChannelInput -rgba.alpha
+name RotoPaint10
+label "PLAY WITH ME"
+selected true
+xpos -741
+ypos -745
+}
+Dot {
+name Dot268
+selected true
+xpos -713
+ypos -361
+}
+Shuffle {
+alpha white
+name Shuffle10
+selected true
+xpos -1170
+ypos -362
+}
+push $N391b8400
+Dot {
+name Dot269
+selected true
+xpos -1273
+ypos -811
+}
+RotoPaint {
+cliptype bbox
+outputMask -rgba.alpha
+curves {{{v x3f99999a}
+  {f 0}
+  {n
+   {layer Root
+    {f 2097664}
+    {t
+     {=parent.TRACKER2.center x44700000}
+     {=parent.TRACKER2.center x44070000}    0
+     {=parent.TRACKER2.translate 0}
+     {=parent.TRACKER2.translate 0}    0 0 0
+     {=parent.TRACKER2.rotate 0}
+     {=parent.TRACKER2.scale 1}
+     {=parent.TRACKER2.scale 1}}
+    {a pt1x 0 pt1y 0 pt2x 0 pt2y 0 pt3x 0 pt3y 0 pt4x 0 pt4y 0 ptex00 0 ptex01 0 ptex02 0 ptex03 0 ptex10 0 ptex11 0 ptex12 0 ptex13 0 ptex20 0 ptex21 0 ptex22 0 ptex23 0 ptex30 0 ptex31 0 ptex32 0 ptex33 0 ptof1x 0 ptof1y 0 ptof2x 0 ptof2y 0 ptof3x 0 ptof3y 0 ptof4x 0 ptof4y 0 pterr 0 ptrefset 0 ptmot x40800000 ptref 0}}}}}
+toolbox {dodge {
+  { selectAll bm 6 src 1 str 1 ssx 1 ssy 1 sf 1 }
+  { createBezier str 1 ssx 1 ssy 1 sf 1 sb 1 }
+  { createBezierCusped str 1 ssx 1 ssy 1 sf 1 sb 1 }
+  { createBSpline str 1 ssx 1 ssy 1 sf 1 sb 1 }
+  { createEllipse str 1 ssx 1 ssy 1 sf 1 sb 1 }
+  { createRectangle str 1 ssx 1 ssy 1 sf 1 sb 1 }
+  { createRectangleCusped str 1 ssx 1 ssy 1 sf 1 sb 1 }
+  { brush str 1 ssx 1 ssy 1 sf 1 sb 1 tt 17 }
+  { eraser bs 48 src 2 str 1 ssx 1 ssy 1 sf 1 sb 1 ltn 1195 ltm 1195 tt 18 }
+  { clone opc 0.2 bs 93.4 h 0.1 bu 0 src 1 stx -83.0994 sty -0.999634 str 1 ssx 1 ssy 1 sf 1 sb 1 ltn 50 ltm 50 tt 19 }
+  { reveal src 3 str 1 ssx 1 ssy 1 sf 1 sb 1 tt 20 }
+  { dodge src 1 str 1 ssx 1 ssy 1 sf 1 sb 1 tt 21 }
+  { burn src 1 str 1 ssx 1 ssy 1 sf 1 sb 1 tt 22 }
+  { blur bs 156 src 1 str 1 ssx 1 ssy 1 sf 1 sb 1 ltn 50 ltm 50 tt 23 }
+  { sharpen src 1 str 1 ssx 1 ssy 1 sf 1 sb 1 }
+  { smear src 1 str 1 ssx 1 ssy 1 sf 1 sb 1 }
+} }
+toolbar_blending_mode color-dodge
+toolbar_brush_hardness 0.200000003
+toolbar_lifetime_type single
+toolbar_paint_source fg
+toolbar_source_transform_scale {1 1}
+toolbar_source_transform_center {2224 1548}
+colorOverlay {0 0 0 0}
+paint_source foreground
+lifetime_type "all frames"
+lifetime_start 50
+lifetime_end 50
+view {}
+motionblur_on true
+brush_size 86
+brush_spacing 0.05000000075
+brush_hardness 0.1000000015
+buildup false
+source_black_outside true
+maskChannelInput -rgba.alpha
+name RotoPaint11
+label "PLAY WITH ME"
+selected true
+xpos -1310
+ypos -711
+}
+Shuffle {
+alpha white
+name Shuffle11
+selected true
+xpos -1310
+ypos -422
+}
+MergeExpression {
+inputs 2
+expr0 "Ar > .5 ? Br + (2*(Ar-.5)) : Br + 2*Ar -1"
+expr1 "Ag > .5 ? Bg + (2*(Ag-.5)) : Bg + 2*Ag -1"
+expr2 "Ab > .5 ? Bb + (2*(Ab-.5)) : Bb + 2*Ab -1"
+name Linear_Light_Merge2
+label "Equivalent of a Linear Light\nblending mode in Photoshop"
+selected true
+xpos -1307
+ypos -374
+}
+Dot {
+name Dot270
+selected true
+xpos -1273
+ypos -31
+}
+StickyNote {
+inputs 0
+name StickyNote23
+label "PAINT TEXTURE\nUSE THE CLONE TOOL"
+note_font_size 15
+selected true
+xpos -786
+ypos -850
+}
+StickyNote {
+inputs 0
+name StickyNote24
+label "  Play with the blur to get the best result  \n  (it depend how far she is from camera)   "
+note_font_size 15
+selected true
+xpos -1406
+ypos -1090
+}
+Tracker4 {
+inputs 0
+transform match-move
+reference_frame 1195
+center {1050 676}
+name TRACKER2
+selected true
+xpos -1039
+ypos -714
+}
+StickyNote {
+inputs 0
+name StickyNote21
+label "LINK TRACKER TRANSFORM\nTO THE TRANSFORM OF THE \nROOT FOLDER CONTAINING ALL YOUR PAINTS"
+note_font_size 15
+selected true
+xpos -1149
+ypos -827
+}
+StickyNote {
+inputs 0
+name StickyNote22
+label "PAINT COLORS\nUSE THE CONE TOOL"
+note_font_size 15
+selected true
+xpos -1342
+ypos -850
+}

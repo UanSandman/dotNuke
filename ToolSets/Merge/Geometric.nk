@@ -1,0 +1,55 @@
+set cut_paste_input [stack 0]
+version 16.0 v4
+BackdropNode {
+ inputs 0
+ name Geometric_Merge
+ tile_color 0x523a8eff
+ note_font_size 132
+ selected true
+ xpos 1487
+ ypos 616
+ appearance Border
+ border_width 80
+ bdwidth 260
+ bdheight 231
+}
+Constant {
+ inputs 0
+ color {0.3983415961 0.3338007927 0.2872303724 1}
+ name Constant1
+ label "R • \[format %.1f \[value color.r]]\nG • \[format %.1f \[value color.g]]\nB • \[format %.1f \[value color.b]]"
+ note_font_color 0x4d1300ff
+ selected true
+ xpos 1504
+ ypos 646
+}
+Dot {
+ name Dot9
+ selected true
+ xpos 1538
+ ypos 773
+}
+push $cut_paste_input
+Dot {
+ name Dot8
+ selected true
+ xpos 1653
+ ypos 721
+}
+Merge2 {
+ inputs 2
+ operation geometric
+ name Geometric
+ tile_color 0x8f4bd8ff
+ selected true
+ xpos 1619
+ ypos 770
+ lifetimeStart 1
+ lifetimeEnd 103
+}
+Dot {
+ name Dot10
+ selected true
+ xpos 1653
+ ypos 806
+}

@@ -1,0 +1,259 @@
+set cut_paste_input [stack 0]
+version 15.1 v4
+BackdropNode {
+inputs 0
+name BackdropNode4
+tile_color 0x32aaffff
+label Shadows
+note_font_size 42
+selected true
+xpos -1503
+ypos 225
+bdwidth 274
+bdheight 1977
+}
+push $cut_paste_input
+Dot {
+name Dot16
+selected true
+xpos -1459
+ypos 305
+}
+Colorspace {
+colorspace_out HSV
+name Colorspace1
+selected true
+xpos -1493
+ypos 423
+}
+Dot {
+name Dot17
+selected true
+xpos -1459
+ypos 511
+}
+set Nd67a1200 [stack 0]
+Dot {
+name Dot18
+selected true
+xpos -1285
+ypos 511
+}
+clone node97abb2400|Keyer|12108 Keyer {
+operation "luminance key"
+range {0.01578242974 1 1 1}
+name Keyer1
+selected true
+xpos -1319
+ypos 615
+}
+set C7abb2400 [stack 0]
+push $Nd67a1200
+clone node74f793a00|Grade|12108 Grade {
+inputs 1+1
+channels {-rgba.red -rgba.green rgba.blue}
+white 0.92
+name Grade3
+selected true
+xpos -1493
+ypos 619
+}
+set C4f793a00 [stack 0]
+Dot {
+name Dot19
+selected true
+xpos -1459
+ypos 702
+}
+set N9ad62400 [stack 0]
+Dot {
+name Dot20
+selected true
+xpos -1285
+ypos 702
+}
+clone $C7abb2400 {
+xpos -1319
+ypos 806
+selected true
+}
+push $N9ad62400
+clone $C4f793a00 {
+inputs 1+1
+xpos -1493
+ypos 810
+selected true
+}
+Dot {
+name Dot21
+selected true
+xpos -1459
+ypos 903
+}
+set N29444000 [stack 0]
+Dot {
+name Dot24
+selected true
+xpos -1285
+ypos 903
+}
+clone $C7abb2400 {
+xpos -1319
+ypos 1007
+selected true
+}
+push $N29444000
+clone $C4f793a00 {
+inputs 1+1
+xpos -1493
+ypos 1011
+selected true
+}
+Dot {
+name Dot22
+selected true
+xpos -1459
+ypos 1094
+}
+set Nbd8d8200 [stack 0]
+Dot {
+name Dot23
+selected true
+xpos -1285
+ypos 1094
+}
+clone $C7abb2400 {
+xpos -1319
+ypos 1198
+selected true
+}
+push $Nbd8d8200
+clone $C4f793a00 {
+inputs 1+1
+xpos -1493
+ypos 1202
+selected true
+}
+Dot {
+name Dot25
+selected true
+xpos -1459
+ypos 1292
+}
+set Nedd55600 [stack 0]
+Dot {
+name Dot30
+selected true
+xpos -1285
+ypos 1292
+}
+clone $C7abb2400 {
+xpos -1319
+ypos 1396
+selected true
+}
+push $Nedd55600
+clone $C4f793a00 {
+inputs 1+1
+xpos -1493
+ypos 1400
+selected true
+}
+Dot {
+name Dot26
+selected true
+xpos -1459
+ypos 1483
+}
+set N9b65f200 [stack 0]
+Dot {
+name Dot29
+selected true
+xpos -1285
+ypos 1483
+}
+clone $C7abb2400 {
+xpos -1319
+ypos 1587
+selected true
+}
+push $N9b65f200
+clone $C4f793a00 {
+inputs 1+1
+xpos -1493
+ypos 1591
+selected true
+}
+Dot {
+name Dot27
+selected true
+xpos -1459
+ypos 1684
+}
+set Neb1a0600 [stack 0]
+Dot {
+name Dot28
+selected true
+xpos -1285
+ypos 1684
+}
+clone $C7abb2400 {
+xpos -1319
+ypos 1788
+selected true
+}
+push $Neb1a0600
+clone $C4f793a00 {
+inputs 1+1
+xpos -1493
+ypos 1792
+selected true
+}
+Dot {
+name Dot32
+selected true
+xpos -1459
+ypos 1875
+}
+set Ne2975000 [stack 0]
+Dot {
+name Dot31
+selected true
+xpos -1285
+ypos 1875
+}
+clone $C7abb2400 {
+xpos -1319
+ypos 1979
+selected true
+}
+push $Ne2975000
+clone $C4f793a00 {
+inputs 1+1
+xpos -1493
+ypos 1983
+selected true
+}
+Grade {
+channels {-rgba.red rgba.green -rgba.blue}
+white 1.16
+name Grade4
+selected true
+xpos -1493
+ypos 2071
+}
+Grade {
+channels {rgba.red -rgba.green -rgba.blue}
+white 1.02
+name Grade5
+selected true
+xpos -1493
+ypos 2103
+}
+Colorspace {
+colorspace_in HSV
+name Colorspace2
+selected true
+xpos -1493
+ypos 2174
+}

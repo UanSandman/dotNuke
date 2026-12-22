@@ -1,0 +1,59 @@
+set cut_paste_input [stack 0]
+version 16.0 v4
+BackdropNode {
+ inputs 0
+ tile_color 0x6bcecdff
+ label "\t\t    MB\n\t\t    NO\n\t\t    X"
+ note_font_size 42
+ selected true
+ xpos 1802
+ ypos -5789
+ bdwidth 229
+ bdheight 323
+}
+push $cut_paste_input
+Dot {
+ name Dot1
+ selected true
+ xpos 1867
+ ypos -5673
+}
+MotionBlur {
+ shutterSamples {{parent.MotionBlur_NoX.ShutterSample}}
+ shutterTime {{parent.MotionBlur_NoX.ShutterTime}}
+ motionEstimation Regularized
+ vectorDetailReg {{parent.MotionBlur_NoX.VectorDetail}}
+ name MotionBlur1
+ selected true
+ xpos 1833
+ ypos -5595
+}
+set N23abf600 [stack 0]
+Dot {
+ name Dot2
+ selected true
+ xpos 1867
+ ypos -5514
+}
+push $N23abf600
+NoOp {
+ name MotionBlur_NoX
+ tile_color 0x7f00ffff
+ gl_color 0xeeeeeeff
+ selected true
+ xpos 1943
+ ypos -5595
+ addUserKnob {20 MotionBlur l "Motion Blur"}
+ addUserKnob {6 LocalGPU l "Local GPU" t "Use GPU" +STARTLINE}
+ LocalGPU true
+ addUserKnob {26 "" +STARTLINE}
+ addUserKnob {3 ShutterSample l "Shutter Sample"}
+ ShutterSample 3
+ addUserKnob {16 ShutterTime l "Shutter Time"}
+ ShutterTime 0.75
+ addUserKnob {68 Motion M {Regularized Local}}
+ addUserKnob {16 VectorDetail l "Vector Detail"}
+ VectorDetail 0.3
+ addUserKnob {68 Filter M {Bilinear Lanczos4 Lanczos6 ""}}
+ addUserKnob {68 Matte M {None "Source Alpha" "Source Inverted Alpha" "Matte Luminance" "Matte Inverted Luminance" "Matte Alpha" "Matte Inverted Alpha" "" ""}}
+}

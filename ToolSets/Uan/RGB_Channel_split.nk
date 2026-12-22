@@ -1,0 +1,130 @@
+set cut_paste_input [stack 0]
+version 16.0 v4
+BackdropNode {
+inputs 0
+name BackdropNode7
+tile_color 0x35353aff
+label RGB_Channel_split
+note_font_size 42
+selected true
+xpos 3931
+ypos 538
+bdwidth 506
+bdheight 622
+}
+push $cut_paste_input
+Dot {
+name Dot28
+selected true
+xpos 4130
+ypos 618
+}
+Dot {
+name Dot27
+selected true
+xpos 4130
+ypos 725
+}
+set N8329c00 [stack 0]
+Shuffle2 {
+fromInput1 {
+{0}
+B
+}
+fromInput2 {
+{0}
+B
+}
+mappings "4 rgba.red 0 0 rgba.red 0 0 black -1 -1 rgba.green 0 1 black -1 -1 rgba.blue 0 2 black -1 -1 rgba.alpha 0 3"
+name R
+tile_color 0xff0000ff
+selected true
+xpos 3941
+ypos 804
+}
+Dot {
+name Dot25
+selected true
+xpos 3975
+ypos 998
+}
+push $N8329c00
+Shuffle2 {
+fromInput1 {
+{0}
+B
+}
+fromInput2 {
+{0}
+B
+}
+mappings "4 rgba.green 0 1 rgba.green 0 1 black -1 -1 rgba.blue 0 2 black -1 -1 rgba.alpha 0 3 black -1 -1 rgba.red 0 0"
+name G
+tile_color 0xff00ff
+selected true
+xpos 4096
+ypos 804
+}
+Shuffle2 {
+inputs 2
+fromInput1 {
+{1}
+B
+A
+}
+fromInput2 {
+{0}
+B
+A
+}
+in2 rgb
+mappings "4 rgba.green 1 1 rgba.green 0 1 black -1 -1 rgba.blue 0 2 rgba.red 0 0 rgba.red 0 0 black -1 -1 rgba.alpha 0 3"
+name Y
+tile_color 0xffff00ff
+selected true
+xpos 4096
+ypos 995
+}
+Dot {
+name Dot26
+selected true
+xpos 4130
+ypos 1076
+}
+push $N8329c00
+Shuffle2 {
+fromInput1 {
+{0}
+B
+}
+fromInput2 {
+{0}
+B
+}
+mappings "4 rgba.blue 0 2 rgba.blue 0 2 black -1 -1 rgba.green 0 1 black -1 -1 rgba.alpha 0 3 black -1 -1 rgba.red 0 0"
+name B
+tile_color 0xffff
+selected true
+xpos 4224
+ypos 801
+}
+Shuffle2 {
+inputs 2
+fromInput1 {
+{1}
+B
+A
+}
+fromInput2 {
+{0}
+B
+A
+}
+in2 rgb
+mappings "4 rgba.red 0 0 rgba.red 0 0 black -1 -1 rgba.alpha 0 3 rgba.green 0 1 rgba.green 0 1 rgba.blue 1 2 rgba.blue 0 2"
+name RGB_Channel_Split
+tile_color 0xff55ffff
+selected true
+xpos 4224
+ypos 1073
+}

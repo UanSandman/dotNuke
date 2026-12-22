@@ -1,0 +1,10 @@
+set cut_paste_input [stack 0]
+version 15.0 v4
+push $cut_paste_input
+L_ExponBlur_v03 {
+ name L_ExponBlur_v03_3
+ selected true
+ xpos -1445
+ ypos 1839
+ size -8
+}

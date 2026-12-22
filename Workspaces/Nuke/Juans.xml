@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout version="1.0">
+    <window x="-3841" y="-483" w="3840" h="2054" maximized="1" screen="1">
+        <splitter orientation="1">
+            <split size="2098"/>
+            <splitter orientation="1">
+                <split size="2098"/>
+                <dock id="" activePageId="Viewer.1">
+                    <page id="Viewer.1"/>
+                </dock>
+            </splitter>
+            <split size="1738"/>
+            <splitter orientation="2">
+                <split size="2009"/>
+                <dock id="" activePageId="DAG.1" focus="true">
+                    <page id="DAG.1"/>
+                </dock>
+            </splitter>
+        </splitter>
+    </window>
+</layout>

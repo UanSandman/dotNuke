@@ -1,0 +1,20 @@
+Preferences {
+inputs 0
+name Preferences
+LocalizationSizeLimit 2000
+CacheLimit 75
+PlaybackLimit 60
+viewer_texture_vram 2000
+diskCacheGB 1000
+PaintCacheGB 1000
+PaintCacheLimit 70
+selectedGPUDeviceName "Apple M4 Pro"
+BlinkCacheMemoryPercentage 70
+platformPathRemaps ""
+UIFontSize 12
+NodeColourSlot14 "OCIO TransformRiggedGeo PinTool FaceTracker GeoTracker FacialExpressions    "
+ArrowColorUp 0xff0000ff
+Viewer3DHotkeys 2
+Viewer3DControlEmulation Houdini
+defaultFlipbook "Flipbook Viewer"
+}

@@ -1,0 +1,14 @@
+set cut_paste_input [stack 0]
+version 15.0 v4
+push $cut_paste_input
+push 0
+Merge2 {
+inputs 2
+operation mask
+bbox B
+name Merge3
+tile_color 0xf5ff00ff
+selected true
+xpos 11436
+ypos 8213
+}

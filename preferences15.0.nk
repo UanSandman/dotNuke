@@ -1,0 +1,26 @@
+Preferences {
+ inputs 0
+ name Preferences
+ localCachePath ""
+ LocalizationSizeLimit 400
+ CacheLimit 85
+ PlaybackLimit 70
+ DiskCachePath D:/Cache/Nuke/
+ diskCacheGB 500
+ PaintCacheGB 350
+ selectedGPUDeviceName "NVIDIA GeForce RTX 4080"
+ platformPathRemaps ""
+ UIFontSize 17
+ postage_stamp_mode "Static frame"
+ SnapToGrid true
+ dag_snap_threshold 18
+ OverlayColor 0xff00ff
+ ArrowColorUp 0xff0000ff
+ expression_arrows false
+ link_knob_arrows false
+ clone_arrows false
+ dot_node_scale 2
+ Viewer3DControlEmulation Houdini
+ UIRotoLineWidth 1.3
+ defaultFlipbook "Flipbook Viewer"
+}

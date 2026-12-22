@@ -1,0 +1,184 @@
+set cut_paste_input [stack 0]
+version 15.0 v4
+push $cut_paste_input
+push 0
+Group {
+ inputs 2
+ name MERGE_OCIO_ATHENAS1
+ tile_color 0x32bffff
+ label "mix = \[value which]"
+ selected true
+ xpos -857
+ ypos 1833
+ addUserKnob {20 User l MERGE_SETTINGS}
+ addUserKnob {26 _1 l "" +STARTLINE T "<font color=\"orange\"><b>Merge OCIO for Eastworld</b></font>"}
+ addUserKnob {26 ""}
+ addUserKnob {6 boolean l "FG Premult" +STARTLINE}
+ boolean true
+ addUserKnob {6 boolean_1 l "BG Premult" +STARTLINE}
+ addUserKnob {26 ""}
+ addUserKnob {41 operation T Merge8.operation}
+ addUserKnob {41 bbox l "set bbox to " T Merge8.bbox}
+ addUserKnob {26 ""}
+ addUserKnob {41 which l mix T Dissolve1.which}
+ addUserKnob {26 ""}
+ addUserKnob {26 text_1 l "" +STARTLINE T "PACHOTOOL.  Jonny Modified. 2022.11.07."}
+}
+ Input {
+  inputs 0
+  name A
+  xpos 197
+  ypos -100
+  number 1
+ }
+ Dot {
+  name Dot17
+  tile_color 0xcccccc00
+  xpos 231
+  ypos -22
+ }
+set Ndbad4800 [stack 0]
+ Dot {
+  name Dot3
+  tile_color 0xcccccc00
+  xpos 121
+  ypos -22
+ }
+ Input {
+  inputs 0
+  name B
+  xpos 379
+  ypos -100
+ }
+ Dot {
+  name Dot15
+  tile_color 0xcccccc00
+  xpos 413
+  ypos -18
+ }
+set Ndbad5400 [stack 0]
+ Dot {
+  name Dot4
+  tile_color 0xcccccc00
+  xpos 558
+  ypos -18
+ }
+ Input {
+  inputs 0
+  name mask
+  xpos 731
+  ypos 187
+  number 2
+ }
+push $Ndbad4800
+ Unpremult {
+  name Unpremult4
+  xpos 197
+  ypos 20
+  disable {{parent.boolean==0?1:0}}
+ }
+ OCIOColorSpace {
+  in_colorspace "ACES - ACEScg"
+  out_colorspace "ACES - ACEScct"
+  name OCIOColorSpace1
+  xpos 197
+  ypos 76
+ }
+ Premult {
+  name Premult7
+  xpos 197
+  ypos 133
+  disable {{parent.boolean==0?1:0 x1040 1}}
+ }
+ Merge2 {
+  inputs 2
+  operation mask
+  also_merge all
+  name Merge1
+  label "mix = \[value mix]"
+  xpos 197
+  ypos 181
+  disable {{"\[exists parent.input2] ? 0 : 1"}}
+ }
+push $Ndbad5400
+ Unpremult {
+  name Unpremult3
+  xpos 379
+  ypos 21
+  disable {{parent.boolean_1==0?1:0}}
+ }
+ OCIOColorSpace {
+  in_colorspace "ACES - ACEScg"
+  out_colorspace "ACES - ACEScct"
+  name OCIOColorSpace2
+  xpos 379
+  ypos 74
+ }
+ Premult {
+  name Premult6
+  xpos 379
+  ypos 128
+  disable {{parent.boolean_1==0?1:0}}
+ }
+ Dot {
+  name Dot16
+  tile_color 0xcccccc00
+  xpos 413
+  ypos 156
+ }
+set Ndbb13c00 [stack 0]
+ Merge2 {
+  inputs 2
+  Bchannels {rgba.red rgba.green rgba.blue -rgba.alpha}
+  maskChannelMask -rgba.alpha
+  name Merge8
+  xpos 284
+  ypos 306
+ }
+ Dot {
+  name Dot18
+  tile_color 0x4b5ec600
+  xpos 318
+  ypos 528
+ }
+push $Ndbb13c00
+ Dot {
+  name Dot2
+  tile_color 0xcccccc00
+  xpos 413
+  ypos 601
+ }
+ Dissolve {
+  inputs 2
+  which 1
+  name Dissolve1
+  label "\[value which]"
+  xpos 284
+  ypos 585
+ }
+set Ndbb44c00 [stack 0]
+ OCIOColorSpace {
+  in_colorspace "ACES - ACEScct"
+  out_colorspace "ACES - ACEScg"
+  name OCIOColorSpace3
+  xpos 284
+  ypos 748
+ }
+ Output {
+  name Output1
+  xpos 284
+  ypos 830
+ }
+push $Ndbb44c00
+push 0
+ Viewer {
+  inputs 2
+  frame_range 1001-1082
+  fps 23.97602463
+  input_number 1
+  viewerProcess "sRGB (ACES)"
+  name Viewer1
+  xpos 597
+  ypos 938
+ }
+end_group
